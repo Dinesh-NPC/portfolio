@@ -4,160 +4,190 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Pathora – Career Guidance Platform</title>
+  <meta name="description" content="Pathora is a cross-platform AI-powered career guidance app built for Smart India Hackathon 2025 by team HexaGrad.">
+  <meta name="theme-color" content="#101b19">
+  <title>Pathora | Dinesh Kumar</title>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <style>
+    :root {
+      color-scheme: light;
+      --ink: #192321;
+      --muted: #66716d;
+      --paper: #f7f8f5;
+      --surface: #fff;
+      --line: #e4e9e4;
+      --forest: #173a32;
+      --deep: #101b19;
+      --lime: #c7ed83;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
-      font-family: 'Segoe UI', sans-serif;
       margin: 0;
-      padding: 0;
-      background: #f8fafc;
-      color: #1e293b;
-      line-height: 1.6;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "Segoe UI", Inter, -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
     }
 
-    header {
-      background: #1e3a8a;
-      color: white;
-      padding: 2rem;
-      text-align: center;
+    a:focus-visible { outline: 3px solid #9fc75d; outline-offset: 4px; }
+    .container { width: min(100% - 48px, 1000px); margin-inline: auto; }
+    .site-header { background: var(--deep); }
+    .nav-inner { display: flex; min-height: 68px; align-items: center; justify-content: space-between; gap: 18px; }
+    .brand { color: #fff; font-weight: 750; letter-spacing: -.03em; text-decoration: none; }
+    .brand span { color: var(--lime); }
+    .back-link { color: #d1ddd5; font-size: .9rem; text-decoration: none; }
+    .back-link:hover { color: var(--lime); }
+    .project-hero {
+      padding: 70px 0 62px;
+      background: radial-gradient(ellipse at 85% 0, rgba(114, 157, 101, .23), transparent 36%), linear-gradient(125deg, var(--deep), #18382f 75%, #1e4537);
+      color: #fff;
     }
-
-    header h1 {
-      margin: 0;
-      font-size: 2.4rem;
+    .eyebrow { margin: 0 0 12px; color: var(--lime); font-size: .76rem; font-weight: 750; letter-spacing: .14em; text-transform: uppercase; }
+    h1 { max-width: 760px; margin: 0; font-size: clamp(2.4rem, 6vw, 4rem); letter-spacing: -.06em; line-height: 1.08; }
+    .hero-copy { max-width: 670px; margin: 18px 0 0; color: #d1ddd5; font-size: 1.06rem; }
+    .tags { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 24px; }
+    .tag { padding: 5px 12px; border: 1px solid rgba(255,255,255,.22); border-radius: 99px; color: #edf3ee; font-size: .82rem; }
+    main { padding-block: 42px 76px; }
+    .gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-bottom: 46px; }
+    .gallery img { display: block; width: 100%; height: 290px; padding: 12px; border: 1px solid var(--line); border-radius: 10px; background: #fff; object-fit: contain; }
+    .onsite-section { margin-bottom: 46px; }
+    .onsite-heading { max-width: 650px; margin-bottom: 20px; }
+    .onsite-heading p { margin: 0; color: var(--muted); }
+    .onsite-gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .onsite-gallery figure { min-width: 0; margin: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+    .onsite-gallery img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+    .onsite-gallery figcaption { padding: 12px 14px; color: #58635f; font-size: .86rem; }
+    .content-grid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(240px, .7fr); gap: 36px; align-items: start; }
+    h2 { margin: 0 0 14px; font-size: 1.35rem; letter-spacing: -.035em; }
+    .content-section + .content-section { margin-top: 30px; }
+    .content-section p { margin: 0; color: #58635f; }
+    .content-section ul { display: grid; gap: 9px; margin: 0; padding-left: 20px; color: #58635f; }
+    .side-card { padding: 22px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+    .side-card h2 { font-size: 1rem; }
+    .side-card + .side-card { margin-top: 14px; }
+    .tech-list { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tech-list span { padding: 5px 10px; border-radius: 99px; background: #edf2ea; color: var(--forest); font-size: .81rem; }
+    .action-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
+    .button { display: inline-flex; min-height: 46px; align-items: center; justify-content: center; gap: 9px; padding: 0 17px; border: 1px solid var(--forest); border-radius: 6px; background: var(--forest); color: #fff; font-size: .9rem; font-weight: 700; text-decoration: none; transition: transform 160ms ease, background 160ms ease; }
+    .button:hover { transform: translateY(-2px); background: #245547; }
+    .button-secondary { background: transparent; color: var(--forest); }
+    .button-secondary:hover { background: #edf2ea; }
+    footer { padding: 22px 0; background: var(--deep); color: #c8d2cc; font-size: .85rem; }
+    footer p { margin: 0; }
+    @media (max-width: 680px) {
+      .container { width: min(100% - 36px, 1000px); }
+      .project-hero { padding: 52px 0 46px; }
+      main { padding-block: 28px 56px; }
+      .gallery, .content-grid { grid-template-columns: 1fr; }
+      .gallery { gap: 12px; margin-bottom: 34px; }
+      .gallery img { height: 230px; }
+      .onsite-gallery { grid-template-columns: 1fr; }
+      .onsite-gallery img { aspect-ratio: 16 / 10; }
+      .onsite-section { margin-bottom: 34px; }
     }
-
-    .container {
-      max-width: 900px;
-      margin: 2rem auto;
-      padding: 1.5rem;
-      background: white;
-      border-radius: 10px;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-    }
-
-    img {
-      width: 100%;
-      border-radius: 10px;
-      margin-bottom: 1.5rem;
-    }
-
-    h2 {
-      color: #1e3a8a;
-      margin-top: 2rem;
-      margin-bottom: 0.8rem;
-    }
-
-    ul {
-      margin: 1rem 0;
-      padding-left: 1.2rem;
-    }
-
-    li {
-      margin-bottom: 0.7rem;
-    }
-
-    .button-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.8rem;
-      margin-top: 2rem;
-    }
-
-    .button {
-      display: inline-block;
-      background: #1e3a8a;
-      color: white;
-      padding: 0.6rem 1.2rem;
-      font-size: 0.95rem;
-      border-radius: 6px;
-      text-decoration: none;
-      transition: background 0.3s ease;
-    }
-
-    .button:hover {
-      background: #f59e0b;
-    }
-
-    footer {
-      text-align: center;
-      padding: 2rem;
-      color: #64748b;
-      font-size: 0.9rem;
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
     }
   </style>
 </head>
 
 <body>
-
-  <header>
-    <h1>Pathora – Personalized Career Guidance Platform</h1>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html" aria-label="Dinesh Kumar, portfolio">DK<span>.</span></a>
+      <a class="back-link" href="index.html#projects"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Back to projects</a>
+    </div>
   </header>
 
-  <div class="container">
-
-    <img src="assets\project_2_img.png" alt="Pathora App Screenshots">
-    <img src="assets\project_2_img_2.png" alt="Pathora App Screenshots">
-    <h2>Overview</h2>
-    <p>
-      Pathora is a cross-platform mobile application developed using Flutter as part of
-      <strong>Smart India Hackathon (SIH) 2025</strong>. The platform is designed to help
-      students explore career paths, discover colleges, view scholarship opportunities,
-      and make informed academic decisions through a single, unified application.
-    </p>
-
-    <h2>Key Features</h2>
-    <ul>
-      <li>Secure authentication with login and signup functionality</li>
-      <li>College discovery using Google Maps API with real-time location search</li>
-      <li>Personalized student profile management</li>
-      <li>Scholarship browsing and details view</li>
-      <li>College comparison based on key academic parameters</li>
-      <li>Basic career assessment to guide students toward suitable career paths</li>
-      <li>Integrated chatbot for instant guidance and support</li>
-      <li>Push notifications for upcoming competitive exams (demo alerts)</li>
-    </ul>
-
-    <h2>Technical Implementation</h2>
-    <ul>
-      <li>Built a cross-platform application using Flutter for Android, iOS, and Web</li>
-      <li>Integrated Google Maps API for college location and navigation features</li>
-      <li>Implemented chatbot functionality using Google APIs</li>
-      <li>Used Firebase Authentication for secure user login and signup</li>
-      <li>Managed application data using Firebase Firestore</li>
-      <li>Collaborated with team members on feature development, testing, and UI improvements</li>
-    </ul>
-
-    <h2>Tools & Technologies Used</h2>
-    <ul>
-      <li>Frontend: Flutter, Dart</li>
-      <li>Backend & APIs: Firebase, Google Maps API, Chatbot APIs</li>
-      <li>Authentication: Firebase Authentication</li>
-      <li>Database: Firebase Firestore</li>
-      <li>Other Tools: Google Cloud Console</li>
-    </ul>
-
-    <h2>Learning Outcomes</h2>
-    <ul>
-      <li>Gained experience building large-scale cross-platform applications</li>
-      <li>Learned to integrate third-party APIs into mobile applications</li>
-      <li>Improved understanding of Firebase-based backend services</li>
-      <li>Strengthened teamwork, planning, and problem-solving skills during SIH development</li>
-    </ul>
-
-    <div class="button-group">
-      <a href="https://github.com/Dinesh-NPC/Hexagrad" target="_blank" class="button">
-        <i class="fab fa-github"></i> View on GitHub
-      </a>
-      <a href="index.html" class="button">← Back to Portfolio</a>
+  <section class="project-hero" aria-labelledby="project-title">
+    <div class="container">
+      <p class="eyebrow">Mobile application · Smart India Hackathon 2025</p>
+      <h1 id="project-title">Pathora — Career Guidance Platform</h1>
+      <p class="hero-copy">An AI-powered career guidance app that helps students explore pathways, colleges, scholarships, and personalized recommendations.</p>
+      <div class="tags" aria-label="Technologies">
+        <span class="tag">Flutter</span><span class="tag">Dart</span><span class="tag">Firebase</span><span class="tag">Google Maps</span><span class="tag">Gemini AI</span>
+      </div>
     </div>
+  </section>
 
-  </div>
+  <main class="container">
+    <div class="gallery" aria-label="Pathora application screenshots">
+      <img src="assets/project_2_img.png" alt="Pathora application screen" fetchpriority="high">
+      <img src="assets/project_2_img_2.png" alt="Additional Pathora application screen" loading="lazy">
+    </div>
+    <section class="onsite-section" aria-labelledby="onsite-title">
+      <div class="onsite-heading">
+        <h2 id="onsite-title">Pathora at the SIH hackathon</h2>
+        <p>A few moments from the on-site Smart India Hackathon experience—working together, building, and sharing the event space.</p>
+      </div>
+      <div class="onsite-gallery">
+        <figure>
+          <img src="assets/pathora-sih-team.png" alt="Team members collaborating on laptops during the SIH hackathon" loading="lazy">
+          <figcaption>Collaborating on the project during the on-site hackathon.</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/pathora-sih-venue.png" alt="Teams working at the SIH internal hackathon venue" loading="lazy">
+          <figcaption>The SIH Internal Hackathon at Kumaraguru College of Technology.</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/pathora-sih-teammates.png" alt="Dinesh and a teammate at the hackathon" loading="lazy">
+          <figcaption>Sharing the hackathon experience with a teammate.</figcaption>
+        </figure>
+      </div>
+    </section>
+    <div class="content-grid">
+      <div>
+        <section class="content-section">
+          <h2>Overview</h2>
+          <p>Pathora is a cross-platform career guidance app developed by Team HexaGrad for the Smart India Hackathon (SIH) 2025 Internal Round. It brings career discovery and education resources together to help students make more informed academic decisions.</p>
+        </section>
+        <section class="content-section">
+          <h2>What it does</h2>
+          <ul>
+            <li>Offers a machine-learning-based psychometric assessment and personalized career recommendations.</li>
+            <li>Helps students discover and compare colleges, find scholarships, and explore competitive exams.</li>
+            <li>Includes college location mapping and mentor guidance.</li>
+            <li>Provides a multilingual AI chatbot with voice input and speech-to-text support.</li>
+            <li>Uses Firebase for authentication, app data, and real-time updates.</li>
+          </ul>
+        </section>
+        <section class="content-section">
+          <h2>My experience</h2>
+          <p>Working with my teammates on this hackathon project gave me experience collaborating across features, integrating APIs, and improving a cross-platform app under a time limit.</p>
+        </section>
+        <section class="content-section">
+          <h2>What I learned</h2>
+          <ul>
+            <li>Building cross-platform user experiences with Flutter and Dart.</li>
+            <li>Integrating Firebase and third-party APIs into an application.</li>
+            <li>Collaborating on planning, feature development, and testing as a team.</li>
+          </ul>
+        </section>
+      </div>
+      <aside>
+        <section class="side-card">
+          <h2>Built with</h2>
+          <div class="tech-list">
+            <span>Flutter</span><span>Dart</span><span>Firebase Auth</span><span>Firestore</span><span>Google Maps API</span><span>Gemini AI</span>
+          </div>
+        </section>
+        <section class="side-card">
+          <h2>Team</h2>
+          <p class="content-section">Team HexaGrad · SIH 2025 Internal Round</p>
+        </section>
+      </aside>
+    </div>
+    <div class="action-row">
+      <a class="button" href="https://github.com/Dinesh-NPC/Hexagrad" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github" aria-hidden="true"></i> View on GitHub</a>
+      <a class="button button-secondary" href="index.html#projects">Explore other projects</a>
+    </div>
+  </main>
 
-  <footer>
-    © 2025 Dinesh Kumar. All rights reserved.
-  </footer>
-
+  <footer><div class="container"><p>© 2026 Dinesh Kumar</p></div></footer>
 </body>
+
 </html>
